@@ -1,0 +1,572 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Huế Tài Xế</title>
+  <meta name="theme-color" content="#0b1220" />
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="apple-touch-icon" href="./icon-192.png" />
+  <style>
+    :root{
+      --bg:#081120;
+      --card:#0f1c33;
+      --card2:#142545;
+      --line:#20375f;
+      --text:#f3f7ff;
+      --muted:#9fb2d5;
+      --primary:#2d8cff;
+      --primary2:#5aa5ff;
+      --success:#18b369;
+      --warn:#ffb020;
+      --danger:#ff5d73;
+      --shadow:0 20px 40px rgba(0,0,0,.25);
+      --radius:24px;
+    }
+    *{box-sizing:border-box}
+    html,body{margin:0;padding:0;background:linear-gradient(180deg,#07101d,#0a1730);color:var(--text);font-family:Inter,Segoe UI,Roboto,Arial,sans-serif}
+    body{min-height:100vh}
+    .app{max-width:1180px;margin:0 auto;padding:16px 16px 48px}
+    .topbar{
+      display:flex;align-items:center;justify-content:space-between;gap:12px;
+      background:rgba(15,28,51,.75);border:1px solid rgba(255,255,255,.08);backdrop-filter: blur(10px);
+      padding:18px;border-radius:28px;box-shadow:var(--shadow);position:sticky;top:10px;z-index:10
+    }
+    .brand{display:flex;align-items:center;gap:14px}
+    .logo{
+      width:54px;height:54px;border-radius:18px;
+      background:linear-gradient(135deg,#62b3ff,#1f74ff);
+      display:grid;place-items:center;font-weight:800;font-size:24px;box-shadow:inset 0 1px 0 rgba(255,255,255,.3)
+    }
+    .brand h1{font-size:30px;margin:0 0 4px}
+    .brand p{margin:0;color:var(--muted);font-size:14px}
+    .btn{
+      border:none;border-radius:16px;padding:14px 18px;font-size:16px;font-weight:700;cursor:pointer;
+      transition:.2s transform,.2s opacity,.2s background;
+    }
+    .btn:hover{transform:translateY(-1px)}
+    .btn-primary{background:linear-gradient(135deg,var(--primary),var(--primary2));color:#fff}
+    .btn-dark{background:#10203d;color:#fff;border:1px solid rgba(255,255,255,.08)}
+    .btn-green{background:var(--success);color:#fff}
+    .btn-red{background:var(--danger);color:#fff}
+    .btn-yellow{background:var(--warn);color:#111}
+    .btn-block{width:100%}
+    .hero{
+      margin-top:18px;
+      display:grid;grid-template-columns:1.35fr .95fr;gap:18px
+    }
+    .card{
+      background:linear-gradient(180deg,var(--card),#0c1730);
+      border:1px solid rgba(255,255,255,.08);border-radius:var(--radius);
+      box-shadow:var(--shadow);
+    }
+    .hero-left{padding:24px}
+    .hero-title{font-size:44px;line-height:1.05;margin:0 0 10px}
+    .hero-desc{margin:0;color:var(--muted);font-size:18px;line-height:1.7}
+    .hero-pills{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+    .pill{padding:10px 14px;border-radius:999px;border:1px solid var(--line);background:#0d1b33;color:#d9e7ff}
+    .stats{padding:20px;display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+    .stat{background:#10203d;border:1px solid rgba(255,255,255,.07);border-radius:22px;padding:18px}
+    .stat small{display:block;color:var(--muted);font-size:14px;margin-bottom:6px}
+    .stat strong{font-size:34px}
+    .section{margin-top:18px}
+    .tabs{
+      display:flex;gap:12px;flex-wrap:wrap;padding:14px;background:rgba(15,28,51,.65);
+      border:1px solid rgba(255,255,255,.08);border-radius:26px
+    }
+    .tab{
+      flex:1;min-width:180px;border-radius:18px;padding:18px 20px;background:#0c1a31;border:1px solid var(--line);
+      text-align:center;font-weight:800;font-size:18px;cursor:pointer;color:#d6e5ff
+    }
+    .tab.active{background:linear-gradient(135deg,#1d3d78,#204994);color:#fff}
+    .panels{margin-top:16px}
+    .panel{display:none}
+    .panel.active{display:block}
+    .grid{display:grid;grid-template-columns:1.15fr .85fr;gap:18px}
+    .panel-card{padding:22px}
+    h2,h3{margin:0 0 12px}
+    .muted{color:var(--muted)}
+    .fields{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+    .field{display:flex;flex-direction:column;gap:8px}
+    .field.full{grid-column:1/-1}
+    label{font-weight:700;font-size:14px;color:#d7e7ff}
+    input,select{
+      width:100%;padding:14px 14px;border-radius:16px;border:1px solid var(--line);
+      background:#0b1730;color:#fff;font-size:15px;outline:none
+    }
+    .actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:14px}
+    .kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+    .kpi{padding:16px;border-radius:20px;background:#10203d;border:1px solid rgba(255,255,255,.07)}
+    .kpi small{display:block;color:var(--muted)}
+    .kpi strong{font-size:28px}
+    .list{display:flex;flex-direction:column;gap:12px}
+    .item{
+      padding:16px;border-radius:20px;background:#0f1d36;border:1px solid rgba(255,255,255,.07)
+    }
+    .item-top{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}
+    .badge{display:inline-flex;align-items:center;gap:6px;padding:7px 12px;border-radius:999px;font-size:13px;font-weight:800}
+    .b-pending{background:rgba(255,176,32,.13);color:#ffd470}
+    .b-accepted{background:rgba(45,140,255,.14);color:#8ec0ff}
+    .b-started{background:rgba(24,179,105,.14);color:#7ef3be}
+    .b-completed{background:rgba(157,163,175,.16);color:#e5ebf6}
+    .price{font-size:28px;font-weight:900}
+    .mini{font-size:13px;color:var(--muted)}
+    .admin-lock{
+      display:flex;align-items:end;gap:10px;flex-wrap:wrap
+    }
+    .admin-box{display:none;margin-top:12px}
+    .admin-box.open{display:block}
+    .mapbox{
+      min-height:240px;border-radius:22px;border:1px dashed var(--line);background:#0a1630;padding:18px;
+      display:flex;flex-direction:column;justify-content:center
+    }
+    .hint{font-size:14px;color:var(--muted)}
+    .footer-note{margin-top:14px;color:var(--muted);font-size:13px}
+    @media (max-width: 920px){
+      .hero,.grid{grid-template-columns:1fr}
+      .fields,.kpis{grid-template-columns:1fr}
+      .brand h1{font-size:24px}
+      .hero-title{font-size:34px}
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <div class="topbar card">
+      <div class="brand">
+        <div class="logo">HT</div>
+        <div>
+          <h1>Huế Tài Xế</h1>
+          <p>Khách hàng mặc định chỉ thấy khu Khách hàng. Tài xế và Admin chỉ hiện khi mở khu quản trị.</p>
+        </div>
+      </div>
+      <button class="btn btn-dark" id="installBtn" style="display:none">Cài app</button>
+    </div>
+
+    <div class="hero">
+      <div class="hero-left card">
+        <h2 class="hero-title">Đặt tài xế lái xe hộ nhanh, tính giá theo khoảng cách</h2>
+        <p class="hero-desc">Nhập điểm đón và điểm đến để hệ thống tính khoảng cách lái xe, thời gian dự kiến và giá tạm tính. Sau khi tạo yêu cầu, đơn sẽ lưu lên Firebase để tài xế và admin theo dõi.</p>
+        <div class="hero-pills">
+          <div class="pill">Khách hàng chỉ thấy khu khách hàng</div>
+          <div class="pill">Admin mở khóa bằng mã</div>
+          <div class="pill">Firebase thật</div>
+          <div class="pill">PWA cài ra màn hình chính</div>
+        </div>
+      </div>
+      <div class="stats card">
+        <div class="stat"><small>Tài xế rảnh</small><strong id="availableCount">0</strong></div>
+        <div class="stat"><small>Đơn đang chờ</small><strong id="pendingCount">0</strong></div>
+        <div class="stat"><small>Tổng chuyến</small><strong id="totalCount">0</strong></div>
+        <div class="stat"><small>Khách hàng</small><strong id="customerCount">0</strong></div>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="tabs">
+        <button class="tab active" data-tab="customer">Khách hàng</button>
+        <button class="tab hidden-admin" data-tab="driver" style="display:none">Tài xế</button>
+        <button class="tab hidden-admin" data-tab="admin" style="display:none">Admin</button>
+        <div style="flex:1"></div>
+        <div class="admin-lock">
+          <input id="adminCode" type="password" placeholder="Nhập mã quản trị" style="max-width:220px" />
+          <button class="btn btn-dark" id="openAdminBtn">Khu vực quản trị</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="panels">
+      <section id="panel-customer" class="panel active">
+        <div class="grid">
+          <div class="panel-card card">
+            <h2>Tạo yêu cầu thuê tài xế</h2>
+            <p class="muted">Khách hàng chỉ cần nhập thông tin và bấm tính giá trước khi gửi yêu cầu.</p>
+            <div class="fields">
+              <div class="field"><label>Họ và tên</label><input id="cusName" placeholder="Ví dụ: Nguyễn Văn A" /></div>
+              <div class="field"><label>Số điện thoại</label><input id="cusPhone" placeholder="Ví dụ: 09xxxxxxxx" /></div>
+              <div class="field"><label>Biển số xe</label><input id="cusPlate" placeholder="75A-123.45" /></div>
+              <div class="field">
+                <label>Loại xe</label>
+                <select id="cusCarType">
+                  <option value="4 chỗ">4 chỗ</option>
+                  <option value="5 chỗ">5 chỗ</option>
+                  <option value="7 chỗ">7 chỗ</option>
+                  <option value="SUV">SUV</option>
+                </select>
+              </div>
+              <div class="field full"><label>Điểm đón</label><input id="pickup" placeholder="Ví dụ: 38 Trần Hưng Đạo, Huế" /></div>
+              <div class="field full"><label>Điểm đến</label><input id="destination" placeholder="Ví dụ: 2 Hùng Vương, Huế" /></div>
+            </div>
+            <div class="actions">
+              <button class="btn btn-primary" id="calcBtn">Tính quãng đường & giá</button>
+              <button class="btn btn-green" id="createOrderBtn">Tạo yêu cầu thuê tài xế</button>
+            </div>
+            <div class="footer-note">Giá mẫu: dưới 5km = 100.000đ; trên 5km = 100.000đ + (km vượt × 15.000đ)</div>
+          </div>
+
+          <div class="panel-card card">
+            <h2>Kết quả ước tính</h2>
+            <div class="kpis">
+              <div class="kpi"><small>Khoảng cách</small><strong id="distanceText">0 km</strong></div>
+              <div class="kpi"><small>Thời gian</small><strong id="durationText">0 phút</strong></div>
+              <div class="kpi"><small>Giá tạm tính</small><strong id="priceText">0đ</strong></div>
+            </div>
+            <div class="mapbox" style="margin-top:14px">
+              <h3>Thông tin tuyến</h3>
+              <div id="routeInfo" class="hint">Nhập đủ điểm đón và điểm đến rồi bấm tính giá để hệ thống tính tuyến lái xe.</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="panel-card card" style="margin-top:18px">
+          <h2>Yêu cầu của tôi</h2>
+          <div id="myOrders" class="list"></div>
+        </div>
+      </section>
+
+      <section id="panel-driver" class="panel">
+        <div class="grid">
+          <div class="panel-card card">
+            <h2>Danh sách yêu cầu từ khách hàng</h2>
+            <p class="muted">Tài xế chỉ thấy khu này sau khi khu quản trị được mở.</p>
+            <div class="actions">
+              <button class="btn btn-dark" id="toggleDriverStatus">Đổi trạng thái: <span id="driverStatusText">Rảnh</span></button>
+            </div>
+            <div id="driverOrders" class="list" style="margin-top:14px"></div>
+          </div>
+          <div class="panel-card card">
+            <h2>Lịch sử chuyến tài xế</h2>
+            <div id="driverHistory" class="list"></div>
+          </div>
+        </div>
+      </section>
+
+      <section id="panel-admin" class="panel">
+        <div class="grid">
+          <div class="panel-card card">
+            <h2>Quản lý tài xế</h2>
+            <div class="fields">
+              <div class="field"><label>Tên tài xế</label><input id="driverName" placeholder="Tên tài xế" /></div>
+              <div class="field"><label>Số điện thoại</label><input id="driverPhone" placeholder="SĐT tài xế" /></div>
+            </div>
+            <div class="actions">
+              <button class="btn btn-primary" id="addDriverBtn">Thêm tài xế</button>
+            </div>
+            <div id="driverList" class="list" style="margin-top:14px"></div>
+          </div>
+          <div class="panel-card card">
+            <h2>Quản lý khách hàng và chuyến đi</h2>
+            <div id="adminOrders" class="list"></div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore-compat.js"></script>
+
+  <script>
+    const firebaseConfig = {
+      apiKey: "AIzaSyDKyVYNBbrtw-rtRWUO48otg4XUxMbdJRs",
+      authDomain: "tai-xe-hue.firebaseapp.com",
+      projectId: "tai-xe-hue",
+      storageBucket: "tai-xe-hue.firebasestorage.app",
+      messagingSenderId: "780397900637",
+      appId: "1:780397900637:web:1c11deb87dc85616fcaeb4"
+    };
+
+    firebase.initializeApp(firebaseConfig);
+    const db = firebase.firestore();
+
+    let deferredPrompt = null;
+    let lastEstimate = { distanceKm: 0, durationMin: 0, price: 0, routeText: "" };
+    let driverAvailable = true;
+    let currentCustomerKey = localStorage.getItem('ht_customer_key') || '';
+    if(!currentCustomerKey){
+      currentCustomerKey = 'cus_' + Date.now();
+      localStorage.setItem('ht_customer_key', currentCustomerKey);
+    }
+
+    window.addEventListener('beforeinstallprompt', (e) => {
+      e.preventDefault();
+      deferredPrompt = e;
+      document.getElementById('installBtn').style.display = 'inline-block';
+    });
+
+    document.getElementById('installBtn').addEventListener('click', async () => {
+      if (!deferredPrompt) return;
+      deferredPrompt.prompt();
+      await deferredPrompt.userChoice;
+      deferredPrompt = null;
+      document.getElementById('installBtn').style.display = 'none';
+    });
+
+    document.querySelectorAll('.tab').forEach(tab => {
+      tab.addEventListener('click', () => switchTab(tab.dataset.tab));
+    });
+
+    function switchTab(name){
+      document.querySelectorAll('.tab').forEach(el => el.classList.toggle('active', el.dataset.tab === name));
+      document.querySelectorAll('.panel').forEach(el => el.classList.remove('active'));
+      document.getElementById('panel-' + name).classList.add('active');
+    }
+
+    document.getElementById('openAdminBtn').addEventListener('click', () => {
+      const code = document.getElementById('adminCode').value.trim();
+      if(code === '123456'){
+        document.querySelectorAll('.hidden-admin').forEach(el => el.style.display = 'block');
+        alert('Đã mở khu vực quản trị.');
+        switchTab('admin');
+      }else{
+        alert('Sai mã quản trị.');
+      }
+    });
+
+    document.getElementById('toggleDriverStatus').addEventListener('click', () => {
+      driverAvailable = !driverAvailable;
+      document.getElementById('driverStatusText').innerText = driverAvailable ? 'Rảnh' : 'Bận';
+      renderStats();
+    });
+
+    function money(v){
+      return new Intl.NumberFormat('vi-VN').format(Math.round(v)) + 'đ';
+    }
+
+    function calcPrice(km){
+      if(km <= 5) return 100000;
+      return 100000 + ((km - 5) * 15000);
+    }
+
+    async function geocode(query){
+      const url = 'https://nominatim.openstreetmap.org/search?format=jsonv2&limit=1&q=' + encodeURIComponent(query);
+      const res = await fetch(url, { headers: { 'Accept-Language': 'vi' }});
+      const data = await res.json();
+      if(!data || !data.length) throw new Error('Không tìm thấy địa chỉ: ' + query);
+      return { lat: data[0].lat, lon: data[0].lon, name: data[0].display_name };
+    }
+
+    async function getRoute(from, to){
+      const url = `https://router.project-osrm.org/route/v1/driving/${from.lon},${from.lat};${to.lon},${to.lat}?overview=false&geometries=geojson`;
+      const res = await fetch(url);
+      const data = await res.json();
+      if(!data.routes || !data.routes.length) throw new Error('Không tính được tuyến đường');
+      const route = data.routes[0];
+      return {
+        distanceKm: route.distance / 1000,
+        durationMin: route.duration / 60
+      };
+    }
+
+    document.getElementById('calcBtn').addEventListener('click', async () => {
+      const pickup = document.getElementById('pickup').value.trim();
+      const destination = document.getElementById('destination').value.trim();
+      if(!pickup || !destination){
+        alert('Vui lòng nhập đủ điểm đón và điểm đến.');
+        return;
+      }
+      try{
+        document.getElementById('routeInfo').innerText = 'Đang tính tuyến đường...';
+        const from = await geocode(pickup);
+        const to = await geocode(destination);
+        const route = await getRoute(from, to);
+        const price = calcPrice(route.distanceKm);
+
+        lastEstimate = {
+          distanceKm: route.distanceKm,
+          durationMin: route.durationMin,
+          price,
+          routeText: `${from.name} → ${to.name}`
+        };
+
+        document.getElementById('distanceText').innerText = route.distanceKm.toFixed(1) + ' km';
+        document.getElementById('durationText').innerText = Math.round(route.durationMin) + ' phút';
+        document.getElementById('priceText').innerText = money(price);
+        document.getElementById('routeInfo').innerHTML = `<strong>Tuyến:</strong> ${lastEstimate.routeText}<br><span class="hint">Tính bằng dịch vụ bản đồ công khai để ước lượng quãng đường lái xe.</span>`;
+      }catch(err){
+        document.getElementById('routeInfo').innerText = err.message;
+        alert(err.message);
+      }
+    });
+
+    document.getElementById('createOrderBtn').addEventListener('click', async () => {
+      const name = document.getElementById('cusName').value.trim();
+      const phone = document.getElementById('cusPhone').value.trim();
+      const plate = document.getElementById('cusPlate').value.trim();
+      const carType = document.getElementById('cusCarType').value;
+      const pickup = document.getElementById('pickup').value.trim();
+      const destination = document.getElementById('destination').value.trim();
+
+      if(!name || !phone || !plate || !pickup || !destination){
+        alert('Vui lòng nhập đủ thông tin khách hàng và lộ trình.');
+        return;
+      }
+      if(!lastEstimate.distanceKm){
+        alert('Vui lòng bấm tính quãng đường & giá trước khi tạo yêu cầu.');
+        return;
+      }
+
+      await db.collection('orders').add({
+        customerKey: currentCustomerKey,
+        customerName: name,
+        phone,
+        plate,
+        carType,
+        pickup,
+        destination,
+        distanceKm: Number(lastEstimate.distanceKm.toFixed(2)),
+        durationMin: Math.round(lastEstimate.durationMin),
+        price: Math.round(lastEstimate.price),
+        routeText: lastEstimate.routeText,
+        status: 'pending',
+        createdAt: firebase.firestore.FieldValue.serverTimestamp()
+      });
+
+      alert('Đã tạo yêu cầu thuê tài xế.');
+      document.getElementById('pickup').value = '';
+      document.getElementById('destination').value = '';
+      document.getElementById('distanceText').innerText = '0 km';
+      document.getElementById('durationText').innerText = '0 phút';
+      document.getElementById('priceText').innerText = '0đ';
+      document.getElementById('routeInfo').innerText = 'Nhập đủ điểm đón và điểm đến rồi bấm tính giá để hệ thống tính tuyến lái xe.';
+      lastEstimate = { distanceKm: 0, durationMin: 0, price: 0, routeText: "" };
+    });
+
+    document.getElementById('addDriverBtn').addEventListener('click', async () => {
+      const name = document.getElementById('driverName').value.trim();
+      const phone = document.getElementById('driverPhone').value.trim();
+      if(!name || !phone){
+        alert('Nhập tên và số điện thoại tài xế.');
+        return;
+      }
+      await db.collection('drivers').add({
+        name, phone, status: 'Rảnh',
+        createdAt: firebase.firestore.FieldValue.serverTimestamp()
+      });
+      document.getElementById('driverName').value = '';
+      document.getElementById('driverPhone').value = '';
+    });
+
+    async function updateOrderStatus(id, status){
+      await db.collection('orders').doc(id).update({ status });
+    }
+
+    async function removeDriver(id){
+      if(confirm('Xóa tài xế này?')) await db.collection('drivers').doc(id).delete();
+    }
+
+    function orderBadge(status){
+      if(status === 'pending') return '<span class="badge b-pending">Đang chờ</span>';
+      if(status === 'accepted') return '<span class="badge b-accepted">Đã nhận</span>';
+      if(status === 'started') return '<span class="badge b-started">Đang chạy</span>';
+      return '<span class="badge b-completed">Hoàn thành</span>';
+    }
+
+    db.collection('orders').orderBy('createdAt', 'desc').onSnapshot(snapshot => {
+      const all = [];
+      snapshot.forEach(doc => all.push({ id: doc.id, ...doc.data() }));
+
+      const mine = all.filter(o => o.customerKey === currentCustomerKey);
+      document.getElementById('myOrders').innerHTML = mine.length ? mine.map(o => `
+        <div class="item">
+          <div class="item-top">
+            <div>
+              <strong>${o.pickup || ''}</strong>
+              <div class="mini">${o.destination || ''}</div>
+            </div>
+            ${orderBadge(o.status)}
+          </div>
+          <div class="mini" style="margin-top:10px">${o.customerName || ''} • ${o.phone || ''} • ${o.plate || ''} • ${o.carType || ''}</div>
+          <div class="mini" style="margin-top:6px">${(o.distanceKm || 0).toFixed(1)} km • ${o.durationMin || 0} phút</div>
+          <div class="price" style="margin-top:8px">${money(o.price || 0)}</div>
+        </div>
+      `).join('') : '<div class="item"><div class="muted">Bạn chưa có yêu cầu nào.</div></div>';
+
+      document.getElementById('driverOrders').innerHTML = all.length ? all.map(o => `
+        <div class="item">
+          <div class="item-top">
+            <div>
+              <strong>${o.customerName || ''}</strong>
+              <div class="mini">${o.phone || ''} • ${o.plate || ''} • ${o.carType || ''}</div>
+            </div>
+            ${orderBadge(o.status)}
+          </div>
+          <div style="margin-top:10px">${o.pickup || ''} → ${o.destination || ''}</div>
+          <div class="mini" style="margin-top:6px">${(o.distanceKm || 0).toFixed(1)} km • ${o.durationMin || 0} phút • ${money(o.price || 0)}</div>
+          <div class="actions" style="margin-top:12px">
+            <button class="btn btn-primary" onclick="updateOrderStatus('${o.id}','accepted')">Nhận</button>
+            <button class="btn btn-yellow" onclick="updateOrderStatus('${o.id}','started')">Bắt đầu</button>
+            <button class="btn btn-green" onclick="updateOrderStatus('${o.id}','completed')">Kết thúc</button>
+          </div>
+        </div>
+      `).join('') : '<div class="item"><div class="muted">Chưa có yêu cầu nào.</div></div>';
+
+      const completed = all.filter(o => o.status === 'completed');
+      document.getElementById('driverHistory').innerHTML = completed.length ? completed.map(o => `
+        <div class="item">
+          <strong>${o.customerName || ''}</strong>
+          <div class="mini">${o.pickup || ''} → ${o.destination || ''}</div>
+          <div class="mini">${money(o.price || 0)}</div>
+        </div>
+      `).join('') : '<div class="item"><div class="muted">Chưa có lịch sử chuyến.</div></div>';
+
+      document.getElementById('adminOrders').innerHTML = all.length ? all.map(o => `
+        <div class="item">
+          <div class="item-top">
+            <div>
+              <strong>${o.customerName || ''}</strong>
+              <div class="mini">${o.phone || ''} • ${o.plate || ''} • ${o.carType || ''}</div>
+            </div>
+            ${orderBadge(o.status)}
+          </div>
+          <div style="margin-top:10px">${o.pickup || ''} → ${o.destination || ''}</div>
+          <div class="mini" style="margin-top:6px">${(o.distanceKm || 0).toFixed(1)} km • ${o.durationMin || 0} phút • ${money(o.price || 0)}</div>
+        </div>
+      `).join('') : '<div class="item"><div class="muted">Chưa có chuyến đi nào.</div></div>';
+
+      window._ordersCache = all;
+      renderStats();
+    });
+
+    db.collection('drivers').orderBy('createdAt', 'desc').onSnapshot(snapshot => {
+      const drivers = [];
+      snapshot.forEach(doc => drivers.push({ id: doc.id, ...doc.data() }));
+      document.getElementById('driverList').innerHTML = drivers.length ? drivers.map(d => `
+        <div class="item">
+          <div class="item-top">
+            <div>
+              <strong>${d.name || ''}</strong>
+              <div class="mini">${d.phone || ''}</div>
+            </div>
+            <span class="badge ${d.status === 'Rảnh' ? 'b-started' : 'b-pending'}">${d.status || 'Rảnh'}</span>
+          </div>
+          <div class="actions" style="margin-top:12px">
+            <button class="btn btn-red" onclick="removeDriver('${d.id}')">Xóa</button>
+          </div>
+        </div>
+      `).join('') : '<div class="item"><div class="muted">Chưa có tài xế nào.</div></div>';
+
+      window._driversCache = drivers;
+      renderStats();
+    });
+
+    function renderStats(){
+      const drivers = window._driversCache || [];
+      const orders = window._ordersCache || [];
+      document.getElementById('availableCount').innerText = drivers.filter(d => (d.status || 'Rảnh') === 'Rảnh').length;
+      document.getElementById('pendingCount').innerText = orders.filter(o => o.status === 'pending').length;
+      document.getElementById('totalCount').innerText = orders.length;
+      const uniq = new Set(orders.map(o => o.customerKey).filter(Boolean));
+      document.getElementById('customerCount').innerText = uniq.size;
+    }
+  </script>
+
+  <script>
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', function () {
+        navigator.serviceWorker.register('./sw.js');
+      });
+    }
+  </script>
+</body>
+</html>
